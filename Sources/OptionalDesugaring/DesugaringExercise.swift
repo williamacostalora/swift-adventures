@@ -158,9 +158,23 @@ func desugaringExercise(user: User, appTheme: Style) -> [String : () throws -> C
             //
             // Copy the previous implementation here, and remove all the optional binding.
 
-            throw ExerciseStepUnimplemented()  // TODO: delete this line, copy the previous step here, and implement this step
+            let avatarBackgroundColor : Color?
+            switch user.avatar {
+            case .some(let avatar):
+                avatarBackgroundColor = avatar.style.backgroundColor;
+            case .none:
+                avatarBackgroundColor = nil
+            }
+            let result : Color? // optional
 
-            // (You’re remembering to rerun the tests after each step, right?)
+           switch avatarBackgroundColor  {
+           case .some ( let avatarBackgroundColorUnwrapped):
+               result = avatarBackgroundColorUnwrapped;
+           case .none:
+                result = appTheme.backgroundColor
+            }
+            return result
+   // (You’re remembering to rerun the tests after each step, right?) Yes paul AND pushing :)
         },
 
         "Step 4: Translate optional type names to full form": {
@@ -170,8 +184,22 @@ func desugaringExercise(user: User, appTheme: Style) -> [String : () throws -> C
             // use nil at all, but if it does, replace it with Optional.none instead. (You can also
             // say .none instead of Optional.none if Swift can already infer that it’s an Optional
             // from context, but for this exercise, we’re spelling everything out in full!)
+            let avatarBackgroundColor : Optional<Color>
+            switch user.avatar {
+            case .some(let avatar):
+                avatarBackgroundColor = avatar.style.backgroundColor;
+            case .none:
+                avatarBackgroundColor = Optional.none
+            }
+            let result : Optional<Color>
 
-            throw ExerciseStepUnimplemented()  // TODO: delete this line, copy the previous step here, and implement this step
+            switch avatarBackgroundColor  {
+            case .some ( let avatarBackgroundColorUnwrapped):
+                result = avatarBackgroundColorUnwrapped;
+            case .none:
+                result = appTheme.backgroundColor
+            }
+            return result
         },
 
         "Step 5: Make implicit optional wrapping explicit": {
