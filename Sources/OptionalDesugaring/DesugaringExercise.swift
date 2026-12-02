@@ -112,7 +112,20 @@ func desugaringExercise(user: User, appTheme: Style) -> [String : () throws -> C
             //     –––––––––––––––––––––––
             //     return secondVariable
 
-            throw ExerciseStepUnimplemented()  // TODO: delete this line, copy the previous step here, and implement this step
+            let avatarBackgroundColor : Color?
+                if let avatar = user.avatar {
+                    avatarBackgroundColor = avatar.style.backgroundColor
+                }  else {
+                    avatarBackgroundColor = nil
+                }
+            let result : Color? // optional
+
+            if let avatarBackgroundColorUnwrapped = avatarBackgroundColor{
+                result = avatarBackgroundColorUnwrapped
+            } else{
+                result = appTheme.backgroundColor
+            }
+            return result
 
             // (You may find that this step is tricky to unpuzzle. The solution is not so terrible,
             // but it’s easy to get tangled up looking for it! For the problems students most
